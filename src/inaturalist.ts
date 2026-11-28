@@ -15,6 +15,8 @@ export interface TaxonCount {
   id: number;
   /** Scientific name. */
   name: string;
+  /** English common name, if iNaturalist has one. */
+  commonName: string | null;
   rank: string;
   /** 10 for species, 20 for genus, etc. */
   rankLevel: number;
@@ -84,6 +86,7 @@ export function nearbyTaxa(query: NearbyQuery): Promise<TaxonCount[]> {
       (data as { results: { count: number; taxon: ApiTaxon }[] }).results.map(({ count, taxon }) => ({
         id: taxon.id,
         name: taxon.name,
+        commonName: taxon.preferred_common_name ?? null,
         rank: taxon.rank,
         rankLevel: taxon.rank_level,
         count,

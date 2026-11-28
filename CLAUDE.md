@@ -288,12 +288,17 @@ from a `Position` (capture) or a photo (import).
     `object-fit: cover`) with the count overlaid top right at a quarter of
     the tile edge (`--tile-size`, set from the tile width by a
     ResizeObserver) and the scientific name below (italic at genus and
-    below). Tapping a tile puts the scientific name in Taxon and closes the
+    below). Tapping a tile puts the name shown in Taxon and closes the
     chooser (as Done); the bar has Cancel, a summary ("Butterflies · 25 km ·
     ±3 wk") and a gear. The gear expands settings: base taxon (searched by
     name via autocomplete; stored as id + display name, the name used only
     for display), radius km (0–500) and ± weeks (0–26, one number for both sides), applied
-    on leaving the field, invalid values undone. Both have − / + buttons:
+    on leaving the field, invalid values undone. Below them a segmented
+    Scientific / Common control picks the names shown on the tiles and
+    recorded (iNat's `preferred_common_name`; taxa without one keep the
+    scientific name, and common names aren't italic). It defaults to
+    Scientific and is kept only in memory for the app session, by the
+    user's choice; a list may mix both kinds. Both have − / + buttons:
     weeks by 1, radius through `RADIUS_STEPS` (1, 2, 5 … 500); the summary
     updates at once and the grid reloads 0.5 s after the last tap. Defaults: Butterflies
     (47224), 25 km, ±3 weeks. Choose is disabled offline (`@capacitor/network`);

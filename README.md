@@ -88,12 +88,14 @@ database.
   region, or else at where you are. Greyed out without a network connection.
 - **Choose** next to *Taxon* shows the taxa observed on iNaturalist near the
   reading at that time of year (any year), most observed first: a grid of
-  photos with the scientific name and the number of observations. Tap one
-  to put its scientific name in the Taxon field. The gear sets the base
+  photos with the name and the number of observations. Tap one
+  to put its name in the Taxon field. The gear sets the base
   taxon (search by name), the radius and how many weeks either side of the
   reading's date (type them, or use the − / + buttons); the defaults are
   butterflies, 25 km and ±3 weeks, and
-  your choices are remembered. Choose is greyed out without a network
+  your choices are remembered. It also switches between scientific names
+  (the default each time the app starts) and common names (where
+  iNaturalist has one). Choose is greyed out without a network
   connection.
 - **Choose** next to *Collector* lists every collector you've saved a reading
   with, most used first. Tap one to put it in the Collector field.

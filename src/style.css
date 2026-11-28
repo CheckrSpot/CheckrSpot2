@@ -1247,6 +1247,21 @@ calendar-select-year::part(select) {
   background: var(--accent);
 }
 
+/* The taxon chooser's Scientific / Common names setting. */
+.taxon-settings .segmented {
+  margin: 0;
+}
+
+.taxon-settings .segmented label {
+  display: block;
+  color: var(--fg);
+  font-size: 1rem;
+}
+
+.taxon-settings .segmented input {
+  width: auto;
+}
+
 .export-message {
   margin: 0.25rem 0 1.25rem;
   text-align: center;

@@ -10,9 +10,9 @@ import { expand } from './motion';
 
 // The editor's taxon chooser: a grid of the taxa observed on iNaturalist
 // near the reading, at that time of year (in any year), most observed first.
-// Tapping one picks its scientific name. The gear opens the settings: base
-// taxon (searched by name), radius and ± weeks, remembered in
-// localStorage.
+// Tapping one picks its name. The gear opens the settings: base taxon
+// (searched by name), radius and ± weeks, remembered in localStorage, and
+// whether to show scientific or common names, kept only for the session.
 
 export interface TaxonSettings {
   /** iNaturalist taxon id. */
@@ -25,6 +25,11 @@ export interface TaxonSettings {
 }
 
 const SETTINGS_KEY = 'taxonChooser';
+
+type NameKind = 'scientific' | 'common';
+
+// Not saved: every app session starts with scientific names.
+let nameKind: NameKind = 'scientific';
 
 const DEFAULTS: TaxonSettings = {
   taxonId: 47224,
@@ -98,6 +103,10 @@ export const TAXON_CHOOSER_MARKUP = `
           ${stepper('taxon-radius', 'Radius (km)', 'decimal', 'radius')}
           ${stepper('taxon-weeks', 'Weeks (±)', 'numeric', 'weeks')}
         </div>
+        <div id="taxon-names" class="segmented" role="radiogroup" aria-label="Names">
+          <label><input type="radio" name="taxon-names" value="scientific" /><span>Scientific</span></label>
+          <label><input type="radio" name="taxon-names" value="common" /><span>Common</span></label>
+        </div>
       </div>
     </div>
     <div id="taxon-body" class="chooser-body taxon-body">
@@ -120,7 +129,7 @@ export interface Spot {
 }
 
 export interface TaxonChooserHost {
-  /** A taxon was tapped; `name` is its scientific name. */
+  /** A taxon was tapped; `name` is its scientific or common name, as shown. */
   pick(name: string): void;
   cancel(): void;
 }
@@ -139,9 +148,12 @@ export function createTaxonChooser(host: TaxonChooserHost): { begin(spot: Spot):
   const statusEl = q<HTMLElement>('#taxon-status');
   const retryBtn = q<HTMLButtonElement>('#taxon-retry');
   const gridEl = q<HTMLElement>('#taxon-grid');
+  const namesEl = q<HTMLElement>('#taxon-names');
 
   let settings = loadSettings();
   let spot: Spot | null = null;
+  // The grid's taxa, to show them again when the name kind changes.
+  let shown: TaxonCount[] = [];
   // Each load is a run; an earlier run's results are dropped.
   let run = 0;
 
@@ -152,6 +164,9 @@ export function createTaxonChooser(host: TaxonChooserHost): { begin(spot: Spot):
     baseIn.value = settings.taxonName;
     radiusIn.value = String(settings.radiusKm);
     weeksIn.value = String(settings.weeks);
+    for (const radio of namesEl.querySelectorAll<HTMLInputElement>('input')) {
+      radio.checked = radio.value === nameKind;
+    }
     for (const btn of settingsEl.querySelectorAll<HTMLButtonElement>('.step-btn')) {
       const key = btn.dataset.for === 'taxon-radius' ? 'radiusKm' : 'weeks';
       btn.disabled = stepped(key, Number(btn.dataset.step)) === settings[key];
@@ -214,13 +229,16 @@ export function createTaxonChooser(host: TaxonChooserHost): { begin(spot: Spot):
     count.className = 'taxon-count';
     count.textContent = String(t.count);
     thumb.append(count);
+    // Taxa without a common name keep their scientific one.
+    const common = nameKind === 'common' && t.commonName != null;
+    const text = common ? t.commonName! : t.name;
     const name = document.createElement('span');
     // Genus and below are italic, as scientific names are written.
-    name.className = t.rankLevel <= 20 ? 'taxon-name italic' : 'taxon-name';
-    name.textContent = t.name;
+    name.className = !common && t.rankLevel <= 20 ? 'taxon-name italic' : 'taxon-name';
+    name.textContent = text;
     button.append(thumb, name);
-    button.setAttribute('aria-label', `${t.name}, ${t.count} observations`);
-    button.addEventListener('click', () => host.pick(t.name));
+    button.setAttribute('aria-label', `${text}, ${t.count} observations`);
+    button.addEventListener('click', () => host.pick(text));
     return button;
   }
 
@@ -228,6 +246,7 @@ export function createTaxonChooser(host: TaxonChooserHost): { begin(spot: Spot):
     if (!spot) return;
     const thisRun = ++run;
     const s = settings;
+    shown = [];
     gridEl.replaceChildren();
     showStatus('Loading…');
     const weeks = weeksAround(isoWeek(spot.year, spot.month, spot.day), s.weeks, s.weeks);
@@ -246,6 +265,7 @@ export function createTaxonChooser(host: TaxonChooserHost): { begin(spot: Spot):
         return;
       }
       showStatus(null);
+      shown = taxa;
       gridEl.replaceChildren(...taxa.map(tile));
       bodyEl.scrollTop = 0;
       sizeTiles();
@@ -349,6 +369,13 @@ export function createTaxonChooser(host: TaxonChooserHost): { begin(spot: Spot):
       update({ [key]: stepped(key, Number(btn.dataset.step)) }, true);
     });
   }
+
+  // Changing the name kind only redraws the grid; nothing is fetched.
+  namesEl.addEventListener('change', (e) => {
+    nameKind = (e.target as HTMLInputElement).value === 'common' ? 'common' : 'scientific';
+    gridEl.replaceChildren(...shown.map(tile));
+    sizeTiles();
+  });
 
   // Return applies the field and dismisses the keyboard.
   settingsEl.addEventListener('keydown', (e) => {
