@@ -313,7 +313,7 @@ from a `Position` (capture) or a photo (import).
     map's width, centred on the pin (`map.project` on every move); accuracy
     = its radius on the ground (quarter width × metres per pixel at the
     pin's latitude, 512-px world), written live on zoom. On opening, the
-    zoom is set from the typed accuracy (25 m if unknown). Dots for every
+    zoom is set from the typed accuracy (25 m if unknown). Orange triangles (a symbol layer) for every
     other reading; a blue dot for the device, fed from `main.ts`'s location
     watch (`fixListeners`, notified in `render()`), not
     `navigator.geolocation`, which would ask for permission again on iOS.

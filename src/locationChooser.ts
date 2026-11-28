@@ -5,8 +5,8 @@ import type { Bounds } from './geocoder';
 import { reducedMotion } from './motion';
 
 // The editor's location chooser: a map (MapLibre GL with OpenFreeMap's
-// OpenStreetMap tiles) with a pin for the reading, dots for the other
-// readings and one for the device. A tap moves the pin there and centres the
+// OpenStreetMap tiles) with a pin for the reading, triangles for the other
+// readings and a dot for the device. A tap moves the pin there and centres the
 // map on it. The circle around the pin is always half the map's width, so
 // zooming sets the accuracy: the circle's radius on the ground. Loaded only
 // when first needed (MapLibre is large).
@@ -35,7 +35,7 @@ export interface LocationStart {
   accuracy: number | null;
   /** Where to look when there's no pin: the reading's region, if known. */
   area(): Promise<Bounds | null>;
-  /** The other readings, shown as dots. */
+  /** The other readings, shown as triangles. */
   others: LatLng[];
 }
 
@@ -61,6 +61,37 @@ const points = (ps: LatLng[]): Points => ({
     properties: {},
   })),
 });
+
+// The other readings' marker: an orange equilateral triangle, point up, with
+// a white edge. Drawn at the device's pixel ratio so it stays sharp.
+const TRIANGLE_SIDE_PX = 26;
+
+function triangleImage(): ImageData {
+  const ratio = window.devicePixelRatio || 1;
+  const stroke = 1.5 * ratio;
+  const side = TRIANGLE_SIDE_PX * ratio;
+  const height = (side * Math.sqrt(3)) / 2;
+  // Square and centred on the centroid, so tall enough for the apex above it.
+  const size = Math.ceil((4 * height) / 3 + 2 * stroke);
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d')!;
+  // The centroid sits on the point.
+  const cx = size / 2;
+  const cy = size / 2;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - (2 * height) / 3);
+  ctx.lineTo(cx + side / 2, cy + height / 3);
+  ctx.lineTo(cx - side / 2, cy + height / 3);
+  ctx.closePath();
+  ctx.fillStyle = '#f97316';
+  ctx.fill();
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = stroke;
+  ctx.strokeStyle = '#ffffff';
+  ctx.stroke();
+  return ctx.getImageData(0, 0, size, size);
+}
 
 const metresPerPixel = (latitude: number, zoom: number) =>
   (EARTH_CIRCUMFERENCE_M * Math.cos((latitude * Math.PI) / 180)) / (WORLD_PX * 2 ** zoom);
@@ -88,7 +119,7 @@ export function createLocationChooser(wrap: HTMLElement, host: LocationChooserHo
   map.addControl(new maplibregl.NavigationControl({ showZoom: false, visualizePitch: false }));
   map.on('rotate', () => wrap.classList.toggle('rotated', Math.abs(map.getBearing()) > 0.5));
 
-  // Dot layers, filled in once the style has loaded.
+  // Marker layers, filled in once the style has loaded.
   const data: Record<'others' | 'device', Points> = { others: points([]), device: points([]) };
   const setPoints = (id: 'others' | 'device', ps: LatLng[]) => {
     data[id] = points(ps);
@@ -97,16 +128,16 @@ export function createLocationChooser(wrap: HTMLElement, host: LocationChooserHo
 
   map.on('load', () => {
     statusEl.hidden = true;
+    map.addImage('reading-triangle', triangleImage(), { pixelRatio: window.devicePixelRatio || 1 });
     map.addSource('others', { type: 'geojson', data: data.others });
     map.addLayer({
       id: 'others',
-      type: 'circle',
+      type: 'symbol',
       source: 'others',
-      paint: {
-        'circle-radius': 4,
-        'circle-color': '#2563eb',
-        'circle-stroke-color': '#ffffff',
-        'circle-stroke-width': 1,
+      layout: {
+        'icon-image': 'reading-triangle',
+        'icon-allow-overlap': true,
+        'icon-ignore-placement': true,
       },
     });
     map.addSource('device', { type: 'geojson', data: data.device });

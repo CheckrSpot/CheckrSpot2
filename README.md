@@ -78,7 +78,7 @@ database.
 - In the editor, **Choose** next to *Date and time* collapses the other fields
   and slides up a calendar and hour/minute wheels. The date and time fields
   follow them; **Done** keeps the choice, **Cancel** puts the fields back.
-- **Choose** next to *Location* opens a map with a pin for the reading, dots
+- **Choose** next to *Location* opens a map with a pin for the reading, orange triangles
   for all the other readings and a blue dot for where you are. Pan with one
   finger; pan, zoom and rotate with two. Tap to move the pin there (the map
   centres on it, and the region and altitude are looked up again). The circle around the
