@@ -324,10 +324,11 @@ async function refreshHistory() {
       const codeEl = document.createElement('span');
       codeEl.className = 'code';
       codeEl.textContent = r.code;
-      const taxonEl = document.createElement('span');
-      taxonEl.className = 'taxon';
-      taxonEl.textContent = r.taxon ?? '';
-      item.append(check, codeEl, taxonEl);
+      // The taxon, else the locality, else a faint "no locality".
+      const noteEl = document.createElement('span');
+      noteEl.className = r.taxon ? 'note taxon' : r.locality ? 'note locality' : 'note none';
+      noteEl.textContent = r.taxon ?? r.locality ?? 'no locality';
+      item.append(check, codeEl, noteEl);
       item.addEventListener('click', () => onReadingTap(r.id));
       li.append(item);
       return li;

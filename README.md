@@ -67,7 +67,7 @@ database.
   usual dialog appears, with Taxon first; import several and the
   same dialog, without Taxon, applies its Locality and Collector to all of them. Photos that can't be used, or whose reading is already in
   the list, are skipped and listed afterwards.
-- The list shows each reading's ID and taxon, newest first. Tap one to open
+- The list shows each reading's ID and taxon (or its locality if it has no taxon), newest first. Tap one to open
   the **editor**, which slides in from the right. Every field can be edited as
   text: ID, taxon, date and time, latitude and longitude (one field, `lat, lng`), region, accuracy,
   altitude, both locality lines and collector. **Copy** in the Location

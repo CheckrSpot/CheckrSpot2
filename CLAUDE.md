@@ -243,8 +243,9 @@ from a `Position` (capture) or a photo (import).
   place, or a zone the WebView's Intl lacks) → UTC, times suffixed `Z`.
   Seconds are stored but never shown or exported. `localDateTime` (device
   time) is only for the export file name.
-- **List**: all readings, newest first. Each row shows code (bold, left) and
-  taxon (right, ellipsized). Tap opens the editor (it replaced a read-only
+- **List**: all readings, newest first. Each row shows code (bold, left) and,
+  right and ellipsized, the taxon (italic), else the locality's first line
+  (slightly smaller), else "no locality" (smaller, faint grey, `--faint`). Tap opens the editor (it replaced a read-only
   inspector dialog).
 - **Editor** (`editor.ts`): full-screen `<dialog class="screen">` sliding in
   from the right; Cancel / code title / Save (disabled until a field

@@ -7,6 +7,7 @@
   --card: #ffffff;
   --fg: #1a1a2e;
   --muted: #6b7280;
+  --faint: #b0b5bd;
   --accent: #2563eb;
   --accent-press: #1d4ed8;
   --danger: #dc2626;
@@ -29,6 +30,7 @@
     --card: #1a1d27;
     --fg: #f3f4f6;
     --muted: #9ca3af;
+    --faint: #5b616e;
     --accent: #3b82f6;
     --accent-press: #2563eb;
     --danger: #ef4444;
@@ -217,7 +219,7 @@ button:hover:not(:disabled) {
   display: flex;
   align-items: center;
   gap: 1rem;
-  /* A row's usual height, kept when it has neither code nor taxon. */
+  /* A row's usual height, whatever its contents. */
   min-height: 3rem;
   padding: 0.75rem 1.25rem;
   font-size: 1.19rem;
@@ -234,13 +236,26 @@ button:hover:not(:disabled) {
   font-weight: 700;
 }
 
-.history-list .reading .taxon {
+.history-list .reading .note {
   flex: 1;
   min-width: 0;
   text-align: right;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.history-list .reading .taxon {
+  font-style: italic;
+}
+
+.history-list .reading .locality {
+  font-size: 1rem;
+}
+
+.history-list .reading .none {
+  font-size: 1rem;
+  color: var(--faint);
 }
 
 .history-list .reading:hover,
