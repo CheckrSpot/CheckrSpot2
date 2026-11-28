@@ -50,15 +50,18 @@ database.
 
 ## Using the app
 
-- The capture button at the bottom turns **green** when the location
+- The two capture buttons at the bottom turn **green** when the location
   accuracy is good (40 m or better) and **amber** when it is poor or there is
-  no fix. You can still record with a poor fix.
-- Tap it to open the QR scanner. Once a code is read, enter an optional
+  no fix. You can still record with a poor fix, or with none: then the
+  reading gets the last location the phone reported, with accuracy
+  "Unknown".
+- Tap the larger one (QR code and arrow) to open the QR scanner. Once a code is read, enter an optional
   **Locality** (two lines), **Taxon** and **Collector** (keyboard dictation works), then **Save**, or
   **Discard** to drop the reading. The location saved is the one from when you
   tapped the button. Both locality lines start out filled in with the values
   from the last reading you saved, and Collector with the collector you've
-  used most.
+  used most. The smaller one (arrow only) skips the scanner and records the
+  reading under the next free `impN` ID (as for photos without a code, below).
 - **Import** (top left) creates readings from photos you choose from your
   library. Each photo must have a location and capture date in its metadata;
   the reading gets the photo's time, position, altitude and (when recorded)

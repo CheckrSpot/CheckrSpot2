@@ -198,11 +198,21 @@ from a `Position` (capture) or a photo (import).
   starts/stops it). Fixes older than `STALE_FIX_MS` (3 s) are ignored, which
   drops the stale cached location iOS sends first. If no updates arrive for
   3 s the fix is cleared.
-- **Capture button** (QR icon + location arrow) is amber when there's no fix
+- **Capture buttons**, side by side at 1/3 and 2/3 width: on the left the
+  location arrow alone (`#quick-btn`, `recordFixWithoutCode`: no scanner, the
+  next free `impN` code as for code-less imports, `importCodes`, then the
+  same details dialog), on the right QR icon + arrow (`#fix-btn`, the capture
+  flow below). The user chose this over a button inside the scanner, whose
+  native screen the plugin draws with no room for our own controls. Both are
+  amber when there's no fix
   or accuracy is poor, and green when accuracy is good: ≤ 40 m to turn green,
   > 50 m to drop back (hysteresis). The colour is advisory only; any current
-  fix can be recorded.
-- **Capture flow** (`recordFix`): snapshot the current fix at tap time (on
+  fix can be recorded. With no current fix (amber), both still record:
+  the last position received however stale (`lastPosition`, including
+  fixes the watch dropped as stale), timed at the tap and with accuracy
+  null (`captureFix`). Only if no position has ever arrived do they alert
+  "No location yet".
+- **Capture flow** (`recordFix`): snapshot the fix (`captureFix`) at tap time (on
   Android the scanner covers the app, which stops the watch) → native live
   scanner restricted to QR codes → reject codes over 25 characters → details
   dialog with optional Locality / Taxon / Collector → insert → refresh list.
@@ -346,7 +356,7 @@ from a `Position` (capture) or a photo (import).
   replaces the reading in `readings`; list rows look readings up by id for
   this reason.
 - **Selection mode** (toolbar Select/Cancel): rows toggle iOS-style
-  checkmarks, the capture button is replaced by an action bar with a
+  checkmarks, the capture buttons are replaced by an action bar with a
   Labels button, copy and download icons (left) and a delete button (right), and
   deletion asks for confirmation.
 - **Labels**: a full-screen sheet that slides up, previewing labels for the

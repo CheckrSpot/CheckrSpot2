@@ -164,8 +164,15 @@ button:hover:not(:disabled) {
   align-items: center;
 }
 
-#fix-btn {
+/* The code-less capture button (left) and the scan-and-capture one. */
+.capture-bar {
   flex: none;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0.75rem;
+}
+
+.capture-btn {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -173,21 +180,21 @@ button:hover:not(:disabled) {
   padding: 1rem;
 }
 
-#fix-btn.no-fix {
+.capture-btn.no-fix {
   background: var(--fix-poor);
 }
 
-#fix-btn.no-fix:hover,
-#fix-btn.no-fix:active {
+.capture-btn.no-fix:hover,
+.capture-btn.no-fix:active {
   background: var(--fix-poor-press);
 }
 
-#fix-btn.good-fix {
+.capture-btn.good-fix {
   background: var(--fix-good);
 }
 
-#fix-btn.good-fix:hover,
-#fix-btn.good-fix:active {
+.capture-btn.good-fix:hover,
+.capture-btn.good-fix:active {
   background: var(--fix-good-press);
 }
 

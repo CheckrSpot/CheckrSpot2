@@ -72,7 +72,14 @@ app.innerHTML = `
       </svg>
     </button>
   </div>
-  <button id="fix-btn" type="button" class="no-fix" aria-label="Scan QR code and record location fix">
+  <div id="capture-bar" class="capture-bar">
+  <button id="quick-btn" type="button" class="capture-btn no-fix"
+    aria-label="Record location fix without a QR code">
+    <svg class="icon icon-filled" viewBox="0 0 24 24" aria-hidden="true">
+      <polygon points="3 11 22 2 13 21 11 13 3 11" />
+    </svg>
+  </button>
+  <button id="fix-btn" type="button" class="capture-btn no-fix" aria-label="Scan QR code and record location fix">
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
       <rect x="3" y="3" width="5" height="5" rx="1" />
       <rect x="16" y="3" width="5" height="5" rx="1" />
@@ -85,6 +92,7 @@ app.innerHTML = `
       <polygon points="3 11 22 2 13 21 11 13 3 11" />
     </svg>
   </button>
+  </div>
   <dialog id="details" class="inspector details" aria-labelledby="details-title">
     <h2 id="details-title"><span id="details-heading">ID</span><span id="details-code" class="code"></span></h2>
     <form method="dialog" class="details-form">
@@ -168,6 +176,8 @@ app.innerHTML = `
 `;
 
 const btn = document.querySelector<HTMLButtonElement>('#fix-btn')!;
+const quickBtn = document.querySelector<HTMLButtonElement>('#quick-btn')!;
+const captureBar = document.querySelector<HTMLElement>('#capture-bar')!;
 const historyEl = document.querySelector<HTMLOListElement>('#history-list')!;
 const selectBtn = document.querySelector<HTMLButtonElement>('#select-btn')!;
 const importBtn = document.querySelector<HTMLButtonElement>('#import-btn')!;
@@ -213,6 +223,10 @@ let readings: Reading[] = [];
 
 // Most recent position from the location watch; null when we have no usable fix.
 let currentFix: Position | null = null;
+
+// The last position received, however old: what a capture records when there
+// is no current fix.
+let lastPosition: Position | null = null;
 
 // Told of every change to currentFix (the editor's map shows it).
 const fixListeners = new Set<(fix: Position | null) => void>();
@@ -265,7 +279,7 @@ const editor = createEditor({
 });
 
 // Selection mode: rows toggle selection instead of opening the editor,
-// and the capture button is replaced by the action bar.
+// and the capture buttons are replaced by the action bar.
 let selecting = false;
 const selected = new Set<number>();
 
@@ -275,7 +289,7 @@ function renderSelection() {
   selectBtn.disabled = !selecting && historyEl.childElementCount === 0;
   actionBar.hidden = !selecting;
   importBtn.hidden = selecting;
-  btn.hidden = selecting;
+  captureBar.hidden = selecting;
   deleteBtn.disabled = selected.size === 0;
   labelsBtn.disabled = selected.size === 0;
   copyBtn.disabled = selected.size === 0;
@@ -651,8 +665,10 @@ function render() {
     const limit = fixIsGood ? POOR_ACCURACY_M : GOOD_ACCURACY_M;
     fixIsGood = currentFix.coords.accuracy <= limit;
   }
-  btn.classList.toggle('good-fix', fixIsGood);
-  btn.classList.toggle('no-fix', !fixIsGood);
+  for (const b of [btn, quickBtn]) {
+    b.classList.toggle('good-fix', fixIsGood);
+    b.classList.toggle('no-fix', !fixIsGood);
+  }
   for (const listener of fixListeners) listener(currentFix);
 }
 
@@ -676,6 +692,7 @@ let fixReceivedAt = 0;
 
 function onPosition(pos: Position | null) {
   if (pos) {
+    lastPosition = pos;
     // When a watch starts, iOS typically delivers its last known location
     // first, which may be minutes old; don't treat that as a current fix.
     if (Date.now() - pos.timestamp > STALE_FIX_MS) return;
@@ -837,8 +854,9 @@ let scanning = false;
 async function recordFix() {
   // Keep the fix from when the user tapped: on Android the scanner covers the
   // app, which stops the location watch until we're back in the foreground.
-  const pos = currentFix;
-  if (!pos || scanning) return;
+  if (scanning) return;
+  const fix = captureFix();
+  if (!fix) return;
   scanning = true;
   let code: string | null;
   try {
@@ -855,11 +873,36 @@ async function recordFix() {
     alert(`Not a valid ID: QR code is longer than ${MAX_CODE_LENGTH} characters.`);
     return;
   }
+  await saveCapture(fix, code);
+}
+
+// Record the current fix without scanning, under the next free "impN" ID.
+async function recordFixWithoutCode() {
+  if (scanning) return;
+  const fix = captureFix();
+  if (!fix) return;
+  await saveCapture(fix, importCodes()());
+}
+
+// The fix a capture records: the current one, else the last position
+// received, at the tap's time and with unknown accuracy (it may be far out of
+// date). Alerts and gives null if no position has come in at all.
+function captureFix(): Fix | null {
+  if (currentFix) return fixFromPosition(currentFix);
+  if (lastPosition) {
+    return { ...fixFromPosition(lastPosition), accuracy: null, recordedAt: Date.now() };
+  }
+  alert('No location yet. Wait a moment and try again.');
+  return null;
+}
+
+// Ask for the details of a captured reading, then save it.
+async function saveCapture(fix: Fix, code: string) {
   const details = await askDetails({ code });
   if (!details) return;
   try {
     if (!store) throw new Error('storage unavailable');
-    await store.insertReading(fixFromPosition(pos), { code, ...details });
+    await store.insertReading(fix, { code, ...details });
     countCollector(details.collector);
     await refreshHistory();
     historyEl.parentElement!.scrollTo({ top: 0, behavior: 'smooth' });
@@ -870,6 +913,7 @@ async function recordFix() {
 }
 
 btn.addEventListener('click', recordFix);
+quickBtn.addEventListener('click', recordFixWithoutCode);
 
 function fixFromPosition(pos: Position): Fix {
   return {
@@ -884,8 +928,22 @@ function fixFromPosition(pos: Position): Fix {
 
 let importing = false;
 
-// The ID given to an imported photo without a QR code, e.g. "imp3".
+// The ID given to an imported photo without a QR code, or to a reading
+// captured without one, e.g. "imp3".
 const IMPORT_CODE = /^imp(\d+)$/i;
+
+// A source of such IDs: imp1, imp2, …, skipping numbers already in use.
+function importCodes(): () => string {
+  const used = new Set(
+    readings.map((r) => IMPORT_CODE.exec(r.code)?.[1]).filter((n) => n != null).map(Number),
+  );
+  let next = 1;
+  return () => {
+    while (used.has(next)) next++;
+    used.add(next);
+    return `imp${next}`;
+  };
+}
 
 // Import readings from photos, each of which needs a location and a capture
 // time, and at most one QR code (none gives the next free "impN" ID). A single
@@ -917,16 +975,7 @@ async function importPhotos() {
   const dupKey = (code: string, recordedAt: number) =>
     `${IMPORT_CODE.test(code) ? '' : code}@${recordedAt}`;
   const seen = new Set(readings.map((r) => dupKey(r.code, r.recordedAt)));
-  // IDs for photos without a QR code: imp1, imp2, …, skipping numbers in use.
-  const used = new Set(
-    readings.map((r) => IMPORT_CODE.exec(r.code)?.[1]).filter((n) => n != null).map(Number),
-  );
-  let next = 1;
-  const importCode = () => {
-    while (used.has(next)) next++;
-    used.add(next);
-    return `imp${next}`;
-  };
+  const importCode = importCodes();
   photos.forEach((p, i) => {
     const name = p.name ?? `Photo ${i + 1}`;
     const result = photoReading(p);
