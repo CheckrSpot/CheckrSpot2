@@ -22,8 +22,8 @@ dependencies change.
 - `npm run build` runs `tsc` first, so it doubles as the type check. There are
   no tests or linter.
 - iOS compile check without a device:
-  `xcodebuild -project ios/App/App.xcodeproj -scheme CheckrSpot2 -destination 'generic/platform=iOS Simulator' build CODE_SIGNING_ALLOWED=NO`
-  (the Xcode project is `App.xcodeproj`, but the app scheme is **CheckrSpot2**).
+  `xcodebuild -project ios/App/App.xcodeproj -scheme CheckrSpot -destination 'generic/platform=iOS Simulator' build CODE_SIGNING_ALLOWED=NO`
+  (the Xcode project is `App.xcodeproj`, but the app target and scheme are **CheckrSpot**).
   Don't boot or run simulators; the user tests on their own phone.
 - `tools.sh` (`iphone <udid>` / `ios` / `android <path>`) is the user's
   build-and-deploy script, copied from `../fence-jobs`. Don't run any of
@@ -393,7 +393,8 @@ from a `Position` (capture) or a photo (import).
   (Archive) use the real id and "CheckrSpot". Both come from per-configuration
   target build settings (`PRODUCT_BUNDLE_IDENTIFIER`, `APP_DISPLAY_NAME`);
   Info.plist's `CFBundleDisplayName` is `$(APP_DISPLAY_NAME)`. The Xcode
-  target/scheme is still named CheckrSpot2.
+  target and scheme are named CheckrSpot (renamed from CheckrSpot2 to match
+  the old app; the name plays no part in matching the App Store record).
 - That bundle id belongs to the user's older iPhone-only app **CheckrSpot**
   (`../checkrspot`; last shipped 1.0.x, iOS 16+), which this app will replace
   in the App Store as an update to the same app record. So: keep the bundle

@@ -164,7 +164,7 @@ npx cap sync       # copy assets and update native plugins (after adding/removin
 ## Run on device / simulator
 
 ```bash
-npx cap run ios        # or: npx cap open ios     (opens Xcode; app scheme is CheckrSpot2)
+npx cap run ios        # or: npx cap open ios     (opens Xcode; app scheme is CheckrSpot)
 npx cap run android    # or: npx cap open android (opens Android Studio)
 ```
 
@@ -187,7 +187,7 @@ version of CheckrSpot. Archived (Release) builds use the real bundle id
 
 Nothing in it is specific to this app (it came from the `fence-jobs`
 project): paths and the app name come from `npx cap config --json`, the Xcode
-scheme from the project's target (CheckrSpot2), and the bundle ID from the
+scheme from the project's target (CheckrSpot), and the bundle ID from the
 built app. `./tools.sh iphone` without a UDID lists the connected devices. The
 iOS commands sign with the Xcode account's team; `ios` sets the build number
 to a timestamp (`YYYYMMDD.HHMM`) so each upload is higher, without editing the
