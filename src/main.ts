@@ -884,10 +884,13 @@ function fixFromPosition(pos: Position): Fix {
 
 let importing = false;
 
+// The ID given to an imported photo without a QR code, e.g. "imp3".
+const IMPORT_CODE = /^imp(\d+)$/i;
+
 // Import readings from photos, each of which needs a location and a capture
-// time, and at most one QR code (none leaves the ID empty). A single reading gets
-// the details dialog, as when capturing; several get it without the taxon, and
-// its values go to all of them.
+// time, and at most one QR code (none gives the next free "impN" ID). A single
+// reading gets the details dialog, as when capturing; several get it without the
+// taxon, and its values go to all of them.
 async function importPhotos() {
   if (importing) return;
   importing = true;
@@ -909,8 +912,21 @@ async function importPhotos() {
   // Photos not imported, and why.
   const problems: { name: string; problem: string }[] = [];
   const toSave: { fix: Fix; code: string }[] = [];
-  // Importing a photo again would duplicate its reading.
-  const seen = new Set(readings.map((r) => `${r.code}@${r.recordedAt}`));
+  // Importing a photo again would duplicate its reading. A photo without a QR
+  // code was given an "impN" ID, so it matches any such reading at its time.
+  const dupKey = (code: string, recordedAt: number) =>
+    `${IMPORT_CODE.test(code) ? '' : code}@${recordedAt}`;
+  const seen = new Set(readings.map((r) => dupKey(r.code, r.recordedAt)));
+  // IDs for photos without a QR code: imp1, imp2, …, skipping numbers in use.
+  const used = new Set(
+    readings.map((r) => IMPORT_CODE.exec(r.code)?.[1]).filter((n) => n != null).map(Number),
+  );
+  let next = 1;
+  const importCode = () => {
+    while (used.has(next)) next++;
+    used.add(next);
+    return `imp${next}`;
+  };
   photos.forEach((p, i) => {
     const name = p.name ?? `Photo ${i + 1}`;
     const result = photoReading(p);
@@ -918,13 +934,13 @@ async function importPhotos() {
       problems.push({ name, problem: result.problem });
       return;
     }
-    const key = `${result.code}@${result.fix.recordedAt}`;
+    const key = dupKey(result.code, result.fix.recordedAt);
     if (seen.has(key)) {
       problems.push({ name, problem: 'already in the list' });
       return;
     }
     seen.add(key);
-    toSave.push({ fix: result.fix, code: result.code });
+    toSave.push({ fix: result.fix, code: result.code || importCode() });
   });
 
   if (photos.length === 1 && toSave.length === 0) {

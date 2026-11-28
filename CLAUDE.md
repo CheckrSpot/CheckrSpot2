@@ -224,10 +224,11 @@ from a `Position` (capture) or a photo (import).
 - **Photo import** (toolbar Import, hidden in selection mode;
   `importPhotos`): native picker, multiple selection → for each photo,
   `photoReading` requires lat/long, a capture time and at most one QR code
-  (≤ 25 chars); with none, `code` is `''` (column stays NOT NULL). Time: EXIF DateTimeOriginal + OffsetTimeOriginal, else GPS
+  (≤ 25 chars); with none, `photoReading` gives `''` and `importPhotos` assigns `imp1`, `imp2`, … (the lowest numbers not used by any reading's `impN` code, case-insensitive). Time: EXIF DateTimeOriginal + OffsetTimeOriginal, else GPS
   date/time (UTC), else DateTimeOriginal as local time in the zone at the
   photo's coordinates. Photos whose
-  code + recordedAt match an existing reading are skipped as duplicates. One
+  code + recordedAt match an existing reading are skipped as duplicates (a
+  photo without a code matches any `impN` reading at its time). One
   photo to save → details dialog (as at capture, but with Taxon moved above
   Locality; Discard drops it); several →
   the same dialog without Taxon, titled "n photos", its values given to all

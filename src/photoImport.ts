@@ -47,7 +47,7 @@ export type PhotoReading = { fix: Fix; code: string } | { problem: string };
 export function photoReading(p: PickedPhoto): PhotoReading {
   if (p.error) return { problem: `couldn't be read (${p.error})` };
   if (p.codes.length > 1) return { problem: 'more than one QR code' };
-  // A photo without a QR code still gives a time and place; its ID is left empty.
+  // A photo without a QR code still gives a time and place; the app gives it an ID.
   const code = p.codes[0] ?? '';
   if (code.length > MAX_CODE_LENGTH) {
     return { problem: `QR code is longer than ${MAX_CODE_LENGTH} characters` };

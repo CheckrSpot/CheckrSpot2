@@ -62,8 +62,8 @@ database.
 - **Import** (top left) creates readings from photos you choose from your
   library. Each photo must have a location and capture date in its metadata;
   the reading gets the photo's time, position, altitude and (when recorded)
-  GPS accuracy, and the ID from the QR code in the photo (left empty if there
-  is none; photos with more than one are skipped). Import one photo and the
+  GPS accuracy, and the ID from the QR code in the photo (if there is none,
+  `imp1`, `imp2`, …, using the lowest number not already taken; photos with more than one are skipped). Import one photo and the
   usual dialog appears, with Taxon first; import several and the
   same dialog, without Taxon, applies its Locality and Collector to all of them. Photos that can't be used, or whose reading is already in
   the list, are skipped and listed afterwards.
