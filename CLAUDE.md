@@ -162,7 +162,9 @@ dependencies change.
   plugin's); both are declared in `android/app/build.gradle`. No official Capacitor plugin
   offers a "save as" dialog, hence our own (the user chose this over
   Filesystem + Share).
-- `ios/App/App/Info.plist` — camera and location usage strings.
+- `ios/App/App/Info.plist` — camera and location usage strings;
+  `ITSAppUsesNonExemptEncryption` false (only HTTPS through the system), so
+  App Store Connect doesn't ask about export compliance.
 - `android/variables.gradle` — `minSdkVersion = 26` (required by the scanner).
 
 ## Data model
