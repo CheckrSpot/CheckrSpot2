@@ -28,6 +28,8 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>This app uses the camera to scan for a QR code on a specimen container.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>This app records the current location for each specimen you capture. It uses your location only while the app is open.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>This app records the current location for each specimen you capture.</string>
 	<key>UIApplicationSceneManifest</key>
