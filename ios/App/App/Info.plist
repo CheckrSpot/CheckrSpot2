@@ -25,9 +25,9 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>This app uses the camera to scan the QR code at each location.</string>
+	<string>This app uses the camera to scan for a QR code on a specimen container.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>This app uses your location to show your current position and its accuracy.</string>
+	<string>This app records the current location for each specimen you capture.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
