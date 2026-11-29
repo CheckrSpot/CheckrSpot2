@@ -174,14 +174,14 @@ dependencies change.
 
 Table `readings` (`src/db.ts`): `id` (autoincrement row id), `latitude`,
 `longitude`, `accuracy` (m, nullable: imported photos often lack
-`GPSHPositioningError`), `altitude` (m, nullable), `recorded_at` (epoch
+`GPSHPositioningError`), `elevation` (m, nullable), `recorded_at` (epoch
 ms, from the fix's timestamp), `code` (text, NOT NULL, CHECK length ≤
 `MAX_CODE_LENGTH` = 25), `locality`, `locality2`, `taxon` and `collector`
 (text, null when blank), `region`, `place_source` and `place_details`
 (reverse geocoding; all null until looked up; `place_source` is `manual`,
 with null details, for a region typed in the editor). `locality2` is the locality's second line. TS fields are camelCase (`recordedAt`); `ReadingDetails` = code +
 locality + locality2 + taxon + collector. `Fix` = latitude, longitude,
-accuracy, altitude, recordedAt; `insertReading(fix, details)` takes one, built
+accuracy, elevation, recordedAt; `insertReading(fix, details)` takes one, built
 from a `Position` (capture) or a photo (import).
 
 - `id` is the row id. The scanned value is **`code`** (the user rejected
@@ -267,8 +267,8 @@ from a `Position` (capture) or a photo (import).
   from the right; Cancel / code title / Save (disabled until a field
   changes). Field groups, in order: ID, Taxon (with Choose), Date and time
   (with zone name and Choose), Location (with Choose: "Latitude, longitude"
-  as one field | Copy, Region, then Accuracy | Altitude), Locality (two lines),
-  Collector (with Choose). Region and Altitude sit in Location because they're derived
+  as one field | Copy, Region, then Accuracy | Elevation), Locality (two lines),
+  Collector (with Choose). Region and Elevation sit in Location because they're derived
   from the coordinates. The coordinates field shows "lat, lng" (5 dp) and accepts a comma
   and/or spaces between them, degree signs allowed (`parseCoords`). Copy puts
   it as typed on the clipboard (the form
@@ -322,7 +322,7 @@ from a `Position` (capture) or a photo (import).
     (`collectors.ts`), most used first, with counts; the current one is
     highlighted. Tapping one puts it in Collector and closes the chooser
     (as Done); the bar has only Cancel. Works offline.
-  - **Location chooser** (fields: latitude, longitude, accuracy, altitude, region;
+  - **Location chooser** (fields: latitude, longitude, accuracy, elevation, region;
     Copy is hidden while it's open). MapLibre's CSS loads after ours, so
     the container rule needs two classes (`.map-wrap .location-map`) to keep
     `position: absolute`; with MapLibre's `relative` the map has no height.
@@ -348,7 +348,7 @@ from a `Position` (capture) or a photo (import).
     dropped, and cancelled with the chooser). If the reading is saved with
     those coordinates and that region text, the looked-up place is saved
     with it (`pinPlace`), not treated as a typed region. The same run
-    looks up the pin's altitude (`elevationAt`) into the Altitude field,
+    looks up the pin's elevation (`elevationAt`) into the Elevation field,
     which is cleared meanwhile and left blank if the lookup fails. Typed
     coordinates don't trigger either lookup.
 - **Region lookup** (Nominatim, `zoom=9`, `accept-language=en`,
@@ -390,10 +390,10 @@ from a `Position` (capture) or a photo (import).
   dialog is cancelled). Readings oldest first.
   JSON: array of objects, keys `id` (the code), `timestamp` (ISO 8601 to the
   minute, in the reading's zone with its offset, or `Z`), `date`, `time`, `latitude`, `longitude` (5 dp), `accuracy`,
-  `altitude` (whole m), `region`, `locality`, `locality2`, `taxon`,
+  `elevation` (whole m), `region`, `locality`, `locality2`, `taxon`,
   `collector` (verbatim), `revGeocode` (the whole `place_details`); null
   fields omitted. CSV (RFC 4180, CRLF): `id,date,time,latitude,longitude,
-  accuracy_m,altitude_m,region,locality,locality2,taxon,collector`.
+  accuracy_m,elevation_m,region,locality,locality2,taxon,collector`.
 - Errors are shown with `alert()`.
 
 ## App identity and App Store plan

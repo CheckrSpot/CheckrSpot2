@@ -128,7 +128,7 @@ public class PhotoImportPlugin extends Plugin {
                 photo.put("longitude", latLong[1]);
             }
             if (exif.hasAttribute(ExifInterface.TAG_GPS_ALTITUDE)) {
-                photo.put("altitude", exif.getAltitude(0));
+                photo.put("elevation", exif.getAltitude(0)); //
             }
             if (exif.hasAttribute(ExifInterface.TAG_GPS_H_POSITIONING_ERROR)) {
                 photo.put("accuracy", exif.getAttributeDouble(ExifInterface.TAG_GPS_H_POSITIONING_ERROR, 0));

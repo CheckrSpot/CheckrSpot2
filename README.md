@@ -46,7 +46,7 @@ database.
   called with `CapacitorHttp` (part of `@capacitor/core`) — see
   [Region lookup](#region-lookup)
 - **Elevation:** [Open-Meteo's elevation API](https://open-meteo.com/en/docs/elevation-api)
-  (no key), for the altitude of a pin placed in the location chooser
+  (no key), for the elevation of a pin placed in the location chooser
 
 ## Using the app
 
@@ -64,7 +64,7 @@ database.
   reading under the next free `impN` ID (as for photos without a code, below).
 - **Import** (top left) creates readings from photos you choose from your
   library. Each photo must have a location and capture date in its metadata;
-  the reading gets the photo's time, position, altitude and (when recorded)
+  the reading gets the photo's time, position, elevation and (when recorded)
   GPS accuracy, and the ID from the QR code in the photo (if there is none,
   `imp1`, `imp2`, …, using the lowest number not already taken; photos with more than one are skipped). Import one photo and the
   usual dialog appears, with Taxon first; import several and the
@@ -73,7 +73,7 @@ database.
 - The list shows each reading's ID and taxon (or its locality if it has no taxon), newest first. Tap one to open
   the **editor**, which slides in from the right. Every field can be edited as
   text: ID, taxon, date and time, latitude and longitude (one field, `lat, lng`), region, accuracy,
-  altitude, both locality lines and collector. **Copy** in the Location
+  elevation, both locality lines and collector. **Copy** in the Location
   group puts the coordinates on the clipboard as `lat, lng`, ready to paste
   into Google Maps. **Save** (enabled once something
   has changed) or **Cancel**; swiping in from the left edge (or Android's back
@@ -84,7 +84,7 @@ database.
 - **Choose** next to *Location* opens a map with a pin for the reading, orange triangles
   for all the other readings and a blue dot for where you are. Pan with one
   finger; pan, zoom and rotate with two. Tap to move the pin there (the map
-  centres on it, and the region and altitude are looked up again). The circle around the
+  centres on it, and the region and elevation are looked up again). The circle around the
   pin is always half the map's width, so the zoom sets the accuracy: the
   circle's radius on the ground, shown in the Accuracy field. A reading
   without coordinates gets no pin until you tap; the map starts at its
@@ -214,7 +214,7 @@ the first time you scan; on Android, media location the first time you import.
 ## Persistence
 
 Each reading is saved to a `readings` table: latitude, longitude, accuracy
-(empty for imported photos that don't record it), altitude, recorded-at timestamp, `code` (the scanned ID, at most 25
+(empty for imported photos that don't record it), elevation, recorded-at timestamp, `code` (the scanned ID, at most 25
 characters), `locality`, `locality2`, `taxon`, `collector`, and from the
 region lookup `region`, `place_source` (e.g. `nominatim`, or `manual` for a
 region typed in the editor; empty until looked up) and `place_details` (the service's full response as JSON). See `src/db.ts` for the schema and

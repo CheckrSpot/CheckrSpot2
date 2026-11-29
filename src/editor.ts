@@ -125,8 +125,8 @@ const MARKUP = `
         <div class="field-row">
           <label>Accuracy (m)<input id="ed-acc" type="text" inputmode="decimal"
             placeholder="Unknown" /></label>
-          <label>Altitude (m)<input id="ed-alt" type="text" autocorrect="off"
-            spellcheck="false" placeholder="Unknown" /></label>
+          <label>Elevation (m)<input id="ed-alt" type="text" inputmode="decimal"
+            autocorrect="off" spellcheck="false" placeholder="Unknown" /></label>
         </div>`,
         true,
       )}
@@ -312,7 +312,7 @@ export function createEditor(host: EditorHost): { open(r: Reading): void } {
 
   // The region looked up for the last pin placed in the location chooser,
   // with the coordinates (as text) it was looked up for. Each pin's lookups
-  // (region and altitude) are a run; an older one's answers are dropped.
+  // (region and elevation) are a run; an older one's answers are dropped.
   let pinPlace: { coords: string; place: Place } | null = null;
   let placeRun = 0;
 
@@ -355,7 +355,7 @@ export function createEditor(host: EditorHost): { open(r: Reading): void } {
     timeIn.value = time;
     coordsIn.value = formatCoords(r.latitude, r.longitude);
     accIn.value = r.accuracy != null ? r.accuracy.toFixed(0) : '';
-    altIn.value = r.altitude != null ? r.altitude.toFixed(0) : '';
+    altIn.value = r.elevation != null ? r.elevation.toFixed(0) : '';
     regionIn.value = r.region ?? '';
     localityIn.value = r.locality ?? '';
     locality2In.value = r.locality2 ?? '';
@@ -479,9 +479,9 @@ export function createEditor(host: EditorHost): { open(r: Reading): void } {
     if (accuracy != null && !(accuracy >= 0)) {
       return fail(accIn, 'Accuracy must be a number of metres, or blank.');
     }
-    const altitude = number(altIn, r.altitude);
-    if (altitude != null && Number.isNaN(altitude)) {
-      return fail(altIn, 'Altitude must be a number of metres, or blank.');
+    const elevation = number(altIn, r.elevation);
+    if (elevation != null && Number.isNaN(elevation)) {
+      return fail(altIn, 'Elevation must be a number of metres, or blank.');
     }
     const moved = latitude !== r.latitude || longitude !== r.longitude;
 
@@ -530,7 +530,7 @@ export function createEditor(host: EditorHost): { open(r: Reading): void } {
       latitude,
       longitude,
       accuracy,
-      altitude,
+      elevation,
       recordedAt,
       region,
       place,
@@ -739,7 +739,7 @@ export function createEditor(host: EditorHost): { open(r: Reading): void } {
   // The coordinates as typed, or null if they aren't valid.
   const typedPin = (): LatLng | null => parseCoords(coordsIn.value);
 
-  // Look up the region and altitude for a pin; they show in their fields.
+  // Look up the region and elevation for a pin; they show in their fields.
   function lookUpPin(pin: LatLng) {
     const thisRun = ++placeRun;
     const coords = coordsIn.value;
@@ -764,7 +764,7 @@ export function createEditor(host: EditorHost): { open(r: Reading): void } {
       (metres) => {
         if (thisRun !== placeRun) return;
         altIn.placeholder = 'Unknown';
-        // Unless the user has typed an altitude since the chooser closed.
+        // Unless the user has typed an elevation since the chooser closed.
         if (active === whereChooser || altIn.value === '') altIn.value = metres.toFixed(0);
         updateSave();
       },

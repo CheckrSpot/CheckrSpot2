@@ -2,7 +2,7 @@ import { Capacitor, CapacitorHttp } from '@capacitor/core';
 
 // Ground elevation at a spot, from Open-Meteo's elevation API
 // (https://open-meteo.com/en/docs/elevation-api: Copernicus 90 m DEM, no
-// key). Used for the altitude when the location chooser moves a pin.
+// key). Used for the elevation when the location chooser moves a pin.
 
 const ENDPOINT = 'https://api.open-meteo.com/v1/elevation';
 const USER_AGENT = 'CheckrSpot/2.0';
