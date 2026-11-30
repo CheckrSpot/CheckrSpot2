@@ -96,7 +96,7 @@ public class PhotoImportPlugin: CAPPlugin, CAPBridgedPlugin, PHPickerViewControl
             }
             if let alt = gps[kCGImagePropertyGPSAltitude] as? Double {
                 // Ref 1 means below sea level.
-                out["altitude"] = (gps[kCGImagePropertyGPSAltitudeRef] as? Int) == 1 ? -alt : alt
+                out["elevation"] = (gps[kCGImagePropertyGPSAltitudeRef] as? Int) == 1 ? -alt : alt //
             }
             out["accuracy"] = gps[kCGImagePropertyGPSHPositioningError] as? Double
             if let date = gps[kCGImagePropertyGPSDateStamp] as? String,

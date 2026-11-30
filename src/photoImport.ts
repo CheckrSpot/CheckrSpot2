@@ -15,7 +15,7 @@ export interface PickedPhoto {
   latitude?: number;
   longitude?: number;
   /** Metres above sea level. */
-  altitude?: number;
+  elevation?: number;
   /** EXIF GPSHPositioningError, in metres. */
   accuracy?: number;
   /** The distinct QR code payloads found in the image. */
@@ -61,7 +61,7 @@ export function photoReading(p: PickedPhoto): PhotoReading {
       latitude: p.latitude,
       longitude: p.longitude,
       accuracy: p.accuracy ?? null,
-      altitude: p.altitude ?? null,
+      elevation: p.elevation ?? null,
       recordedAt,
     },
   };

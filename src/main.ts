@@ -403,7 +403,7 @@ function labelFor(r: Reading): HTMLElement {
         (r.accuracy != null ? ` ±${r.accuracy.toFixed(0)}m` : ''),
     ),
     dateTime,
-    r.altitude != null ? span(`elev. ${r.altitude.toFixed(0)}m`) : null,
+    r.elevation != null ? span(`elev. ${r.elevation.toFixed(0)}m`) : null,
     r.collector ? span(r.collector) : null,
   ];
   label.append(block('label-locality', locality.filter((el) => el != null)));
@@ -920,7 +920,7 @@ function fixFromPosition(pos: Position): Fix {
     latitude: pos.coords.latitude,
     longitude: pos.coords.longitude,
     accuracy: pos.coords.accuracy,
-    altitude: pos.coords.altitude ?? null,
+    elevation: pos.coords.altitude ?? null,
     // Whole milliseconds: iOS reports fractions.
     recordedAt: Math.round(pos.timestamp),
   };

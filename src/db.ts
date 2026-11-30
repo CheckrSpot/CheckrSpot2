@@ -13,8 +13,8 @@ export interface Reading {
   longitude: number;
   /** Metres; null when unknown (photos often don't record it). */
   accuracy: number | null;
-  /** Metres; null when the device does not report altitude. */
-  altitude: number | null;
+  /** Metres; null when the device does not report elevation. */
+  elevation: number | null;
   /** Epoch milliseconds, from Position.timestamp or the photo's capture time. */
   recordedAt: number;
   /** The ID scanned from the QR code at this location; at most MAX_CODE_LENGTH characters. */
@@ -40,7 +40,7 @@ export interface Reading {
 export type ReadingDetails = Pick<Reading, 'code' | 'locality' | 'locality2' | 'taxon' | 'collector'>;
 
 /** Where and when a reading was taken: a live GPS fix, or an imported photo's metadata. */
-export type Fix = Pick<Reading, 'latitude' | 'longitude' | 'accuracy' | 'altitude' | 'recordedAt'>;
+export type Fix = Pick<Reading, 'latitude' | 'longitude' | 'accuracy' | 'elevation' | 'recordedAt'>;
 
 /** The persistence surface the app depends on. Backed by SQLite natively, stubbed on web. */
 export interface ReadingsStore {
@@ -73,7 +73,7 @@ const UPGRADE_STATEMENTS = [
         latitude    REAL    NOT NULL,
         longitude   REAL    NOT NULL,
         accuracy    REAL,
-        altitude    REAL,
+        elevation   REAL,
         recorded_at INTEGER NOT NULL,
         code        TEXT    NOT NULL CHECK (length(code) <= ${MAX_CODE_LENGTH}),
         locality    TEXT,
@@ -95,7 +95,7 @@ interface ReadingRow {
   latitude: number;
   longitude: number;
   accuracy: number | null;
-  altitude: number | null;
+  elevation: number | null;
   recorded_at: number;
   code: string;
   locality: string | null;
@@ -113,7 +113,7 @@ function rowToReading(r: ReadingRow): Reading {
     latitude: r.latitude,
     longitude: r.longitude,
     accuracy: r.accuracy,
-    altitude: r.altitude,
+    elevation: r.elevation,
     recordedAt: r.recorded_at,
     code: r.code,
     locality: r.locality,
@@ -159,13 +159,13 @@ class SqliteReadingsStore implements ReadingsStore {
   async insertReading(fix: Fix, details: ReadingDetails): Promise<void> {
     await this.conn().run(
       `INSERT INTO readings
-         (latitude, longitude, accuracy, altitude, recorded_at, code, locality, locality2, taxon, collector)
+         (latitude, longitude, accuracy, elevation, recorded_at, code, locality, locality2, taxon, collector)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`,
       [
         fix.latitude,
         fix.longitude,
         fix.accuracy,
-        fix.altitude,
+        fix.elevation,
         fix.recordedAt,
         details.code,
         details.locality,
@@ -178,7 +178,7 @@ class SqliteReadingsStore implements ReadingsStore {
 
   async getReadings(limit = 10, offset = 0): Promise<Reading[]> {
     const res = await this.conn().query(
-      `SELECT id, latitude, longitude, accuracy, altitude, recorded_at, code, locality, locality2,
+      `SELECT id, latitude, longitude, accuracy, elevation, recorded_at, code, locality, locality2,
               taxon, collector, region, place_source, place_details
          FROM readings
          ORDER BY recorded_at DESC
@@ -202,7 +202,7 @@ class SqliteReadingsStore implements ReadingsStore {
   async updateReading(r: Reading): Promise<void> {
     await this.conn().run(
       `UPDATE readings
-          SET latitude = ?, longitude = ?, accuracy = ?, altitude = ?, recorded_at = ?, code = ?,
+          SET latitude = ?, longitude = ?, accuracy = ?, elevation = ?, recorded_at = ?, code = ?,
               locality = ?, locality2 = ?, taxon = ?, collector = ?,
               region = ?, place_source = ?, place_details = ?
         WHERE id = ?;`,
@@ -210,7 +210,7 @@ class SqliteReadingsStore implements ReadingsStore {
         r.latitude,
         r.longitude,
         r.accuracy,
-        r.altitude,
+        r.elevation,
         r.recordedAt,
         r.code,
         r.locality,
