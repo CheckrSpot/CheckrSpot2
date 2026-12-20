@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CheckrSpot User Guide</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1c1c1e;
+    --muted: #6c6c70;
+    --rule: #d8d8dc;
+    --card: #f4f4f6;
+    --accent: #2f7d4f;
+    --amber: #c27c0e;
+    --code-bg: #ececf0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121214;
+      --fg: #ececf0;
+      --muted: #a0a0a8;
+      --rule: #34343a;
+      --card: #1d1d21;
+      --accent: #5cc283;
+      --amber: #e6a23c;
+      --code-bg: #26262b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 16px 4rem; }
+  h1 { font-size: 2rem; margin: 0 0 .25rem; }
+  .subtitle { color: var(--muted); margin: 0 0 2rem; }
+  h2 { font-size: 1.4rem; margin: 2.75rem 0 .75rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  h3 { font-size: 1.1rem; margin: 1.75rem 0 .5rem; }
+  a { color: var(--accent); }
+  code { font: .9em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: .1em .3em; border-radius: 4px; }
+  pre { background: var(--code-bg); padding: .75rem 1rem; border-radius: 8px; overflow-x: auto; font-size: .85rem; line-height: 1.45; }
+  pre code { background: none; padding: 0; }
+  nav { background: var(--card); border-radius: 10px; padding: .75rem 1.25rem; }
+  nav ol { margin: .25rem 0; padding-left: 1.25rem; }
+  .tip { background: var(--card); border-left: 4px solid var(--accent); padding: .6rem 1rem; border-radius: 0 8px 8px 0; margin: 1rem 0; }
+  .tip.warn { border-left-color: var(--amber); }
+  .green { color: var(--accent); font-weight: 600; }
+  .amber { color: var(--amber); font-weight: 600; }
+  figure { margin: 1.5rem auto; text-align: center; }
+  figure img { max-width: min(100%, 320px); height: auto; border: 1px solid var(--rule); border-radius: 12px; }
+  figcaption { color: var(--muted); font-size: .9rem; margin-top: .5rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; margin: 1rem 0; }
+  th, td { text-align: left; vertical-align: top; padding: .4rem .5rem; border-bottom: 1px solid var(--rule); }
+  th { font-weight: 600; }
+  td:first-child { white-space: nowrap; }
+  .table-wrap { overflow-x: auto; }
+  ol.steps > li { margin-bottom: .4rem; }
+</style>
+</head>
+<body>
+<main>
+
+<img style="margin: auto;" src="images/0-logo.png" alt="CheckrSpot logo"></img>
+<h1>CheckrSpot User Guide</h1>
+<p class="subtitle">Recording where and when each specimen was collected, and printing its label.</p>
+
+<nav>
+  <strong>Contents</strong>
+  <ul>
+    <li><a href="#audience">What is CheckrSpot?</a></li>
+    <li><a href="#stickers">Printing QR stickers</a></li>
+    <li><a href="#main">The main view</a></li>
+    <li><a href="#workflow">The basic workflow: scan, then print</a></li>
+    <li><a href="#no-qr">Recording without a QR tag</a></li>
+    <li><a href="#import">Importing from photos</a></li>
+    <li><a href="#editing">Editing and curating records</a></li>
+    <li><a href="#export">Exporting your data</a></li>
+  </ul>
+</nav>
+
+<h2 id="audience">What is CheckrSpot?</h2>
+<p>CheckrSpot is a mobile app for field collectors, such as lepidopterists collecting butterflies and moths, who need a
+reliable record of <em>where</em> and <em>when</em> each specimen was taken, and a printed data label to go with it.</p>
+<p>The idea is simple. Each specimen (or envelope, or vial) gets a small QR code tag carrying a short ID such as
+<code>A7K2</code>. When you collect it, you scan the tag, and CheckrSpot records that ID with your GPS
+position, its accuracy, the time and, if you like, a locality description, taxon, and collector. Back
+home, you tidy up the records, print labels with the full collecting data, and export everything as
+JSON or CSV for your own database or spreadsheet.</p>
+<p>Everything is stored on your phone. Nothing is uploaded, and you can record without a network
+connection. A few optional extras (looking up regions, maps, elevations and nearby taxa) use the internet
+when you ask for them.</p>
+
+<h2 id="installing">Installing CheckrSpot</h2>
+<p>CheckrSpot is available for both iOS and Android.
+For iOS, you can install it from the <a href="https://apps.apple.com/us/app/checkrspot/id6762108825" target="_blank">App Store</a>.
+It is not yet available on the Google Play Store for Android,
+but you can side-load it from
+<a href="https://www.dropbox.com/scl/fo/4llt0ht5ugi1oaajmqnh6/AN95ZWDf91a9CztVbo3-QLM?rlkey=isico5hietmih7ua4vqs90qlb&st=gkvttvdy&dl=0" target="_blank">this Dropbox folder</a>.</p>
+
+<h2 id="stickers">Printing QR stickers</h2>
+<p>Before you go collecting, you need a supply of QR code stickers, one per specimen. You can print your own on
+standard sheets of 30 adhesive address labels, 90 stickers to a sheet, each with a unique ID. The
+<a href="./stickers.html">sticker page</a> lets you choose the range of IDs and explains how to print them.</p>
+
+<h2 id="main">The main view</h2>
+<p>The main view is the list of every record you have stored, newest first. Each row shows the record's ID in
+bold on the left. On the right it shows the taxon in italics, or the first line of the locality if there is
+no taxon yet, or a faint “no locality” if there is neither.</p>
+
+<figure>
+  <img src="images/1-main.png" alt="The main view: a list of records with ID and taxon, Import and Select at the top, two capture buttons at the bottom">
+  <figcaption>Figure 1. The main view: stored records, newest first, with the two capture buttons at the bottom.</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Import</strong> (top left) creates records from photos in your library. See <a href="#import">Importing from photos</a>.</li>
+  <li><strong>Select</strong> (top right) turns on selection mode, for printing labels, exporting or deleting.</li>
+  <li>Tap a row to open that record in the <a href="#editing">editor</a>.</li>
+  <li>The two <strong>capture buttons</strong> at the bottom record a new spot. The right one (QR code and
+    arrow) scans a tag first. The left one (arrow alone) records without a tag.</li>
+</ul>
+
+<h3>Button colours</h3>
+<p>The capture buttons show you how good the GPS fix is:</p>
+<ul>
+  <li><span class="green">Green</span>: the accuracy is 40 m or better.</li>
+  <li><span class="amber">Amber</span>: the accuracy is poor, or there is no current fix.</li>
+</ul>
+<p>The colour is only advice. You can record at any time. With no current fix, the record gets the last
+position the phone reported and its accuracy is left as “Unknown”, so you can correct it later. Only if
+the phone has reported no position at all since the app started will it say “No location yet”.</p>
+<div class="tip">On arrival at a new spot, give the GPS a few seconds to settle. Waiting for green is
+usually quicker than fixing the location afterwards.</div>
+
+<h2 id="workflow">The basic workflow: scan, then print</h2>
+
+<h3>In the field</h3>
+<ol class="steps">
+  <li>Tap the right-hand capture button (QR code and arrow). The location is fixed at this moment, so
+    you can take your time scanning.</li>
+  <li>Point the camera at the specimen's QR tag. As soon as the code is read, the scanner closes.</li>
+  <li>A small dialog asks for optional details:
+    <ul>
+      <li><strong>Locality</strong>: two lines of free text, such as “Sabino Canyon” and “Lower trail, by the creek”.
+        Both start out with what you entered last time, since you'll often collect several specimens at one place.</li>
+      <li><strong>Taxon</strong>: the name, if you know it. You can leave it blank and use the taxon chooser later.</li>
+      <li><strong>Collector</strong>: starts out with the collector you have used most.</li>
+    </ul>
+    Keyboard dictation works in all of these fields.</li>
+  <li>Tap <strong>Save</strong>, or <strong>Discard</strong> to drop the record entirely.</li>
+</ol>
+
+<figure>
+  <img src="images/2-capture.png" alt="The details dialog after scanning, with Locality, Taxon and Collector fields and Discard and Save buttons">
+  <figcaption>Figure 2. After scanning a tag: add a locality, taxon and collector, then Save.</figcaption>
+</figure>
+
+<p>IDs can be up to 25 characters. The app rejects a longer QR code, since it is probably not one of your tags.</p>
+
+<h3>Back home: labels</h3>
+<ol class="steps">
+  <li>Tap <strong>Select</strong> and tick the records you want labels for.</li>
+  <li>Tap <strong>Labels</strong>. A sheet slides up with a preview of the labels, oldest record first.</li>
+  <li>Tap <strong>Print</strong> to open the system print dialog, or <strong>Done</strong> to close.</li>
+</ol>
+<p>Each label carries the region, both locality lines, coordinates with accuracy (for example
+<code>±12m</code>), date and time, elevation, collector, taxon and the specimen's ID.</p>
+<p>The <strong>region</strong> (for example <code>US-AZ, Pima Co.</code>) is looked up online from the coordinates, using
+OpenStreetMap, for any selected record that doesn't have one yet. While that runs the sheet shows
+“Reverse geocoding… n of m”. If some lookups fail (for example when you are offline), you can
+<strong>Retry</strong>, <strong>Cancel</strong>, or <strong>Continue anyway</strong> to print those labels without a region.</p>
+
+<figure>
+  <img src="images/6-labels.png" alt="The Labels sheet showing a preview of several printed labels">
+  <figcaption>Figure 3. The Labels sheet: a preview of the selected records' labels, ready to print.</figcaption>
+</figure>
+
+<div class="tip">Labels are printed in very small (3 pt) type. Print a test page first to check the
+scale with your printer.</div>
+
+<h2 id="no-qr">Recording without a QR tag</h2>
+<p>If you run out of tags, or want to record a sighting with no specimen, use the <strong>left</strong> capture
+button (arrow alone). It skips the scanner and records the spot straight away under the next free
+automatic ID: <code>imp1</code>, <code>imp2</code>, and so on. The same details dialog follows, and the
+dialog's title shows the ID it was given.</p>
+<p>To keep a specimen connected to its record, <strong>write that ID on the envelope</strong> before you
+put it away. Later you can tag the specimen properly and change the record's ID to match the new tag in the
+<a href="#editing">editor</a>.</p>
+<div class="tip warn">Automatic IDs reuse the lowest free number. If you delete <code>imp3</code>, the next
+untagged record becomes <code>imp3</code> again. Rename untagged records once the specimens have real
+tags, so that the same ID never refers to two specimens.</div>
+
+<h2 id="import">Importing from photos</h2>
+<p>If you photographed the specimen, or its tag, with your phone's camera, you can create records from those
+photos instead. The photo's own metadata supplies the time and place.</p>
+<ol class="steps">
+  <li>Tap <strong>Import</strong> (top left) and choose one or more photos from your library.</li>
+  <li>The app reads each photo (“Reading photos… n of m”). It takes:
+    <ul>
+      <li>the <strong>position</strong>, elevation and, where recorded, GPS accuracy;</li>
+      <li>the <strong>time</strong> the photo was taken;</li>
+      <li>the <strong>ID</strong> from a QR code visible in the photo. With no QR code, the record gets an automatic
+        <code>impN</code> ID, as in <a href="#no-qr">Recording without a QR tag</a>.</li>
+    </ul></li>
+  <li>With <strong>one photo</strong>, the usual details dialog appears, with Taxon first. With
+    <strong>several</strong>, the dialog (titled “n photos”) has no Taxon field, and its Locality and
+    Collector go on all of them. Discard drops them all.</li>
+</ol>
+<p>Some photos are skipped: those without a location or capture time, those showing more than one QR code,
+and those already imported (same ID and time). After the import, the app lists anything it skipped and why,
+then scrolls to the newest imported record.</p>
+<div class="tip">Location must be turned on for your camera app, or your photos will have no position to import.</div>
+
+<h2 id="editing">Editing and curating records</h2>
+<p>Tap any record in the list to open the editor. It slides in from the right, with <strong>Cancel</strong>,
+the record's ID, and <strong>Save</strong> across the top. Save becomes available once something has changed.
+Closing with unsaved changes (Cancel, a swipe in from the left edge, or Android's back gesture) asks before
+discarding them.</p>
+
+<figure>
+  <img src="images/3-curate.png" alt="The editor with groups for ID, Taxon, Date and time, Location, Locality and Collector">
+  <figcaption>Figure 4. The editor. Every field can be typed in, and most have a Choose button for help.</figcaption>
+</figure>
+
+<p>The fields are grouped as follows:</p>
+<ul>
+  <li><strong>ID</strong>: the tag's code.</li>
+  <li><strong>Taxon</strong>, with <strong>Choose</strong>.</li>
+  <li><strong>Date and time</strong>, shown in the local time where the record was made (with its time zone name,
+    such as MST), whatever time zone your phone is in. <strong>Choose</strong> opens a calendar and hour/minute wheels.</li>
+  <li><strong>Location</strong>: latitude and longitude as one field (<code>32.31512, -110.82231</code>),
+    with <strong>Copy</strong> to paste into a map app; the <strong>Region</strong>; then
+    <strong>Accuracy</strong> and <strong>Elevation</strong> in metres. <strong>Choose</strong> opens a map.</li>
+  <li><strong>Locality</strong>: the two lines of free text.</li>
+  <li><strong>Collector</strong>, with <strong>Choose</strong> to pick from everyone you have recorded before.</li>
+</ul>
+<p>When you open a record that has no region yet, the editor looks one up (online) and fills it in. You can
+also type your own region, or clear it.</p>
+<p>If you change the date or time, it is taken as local time at the record's (possibly new) location. Moving a
+record to another time zone keeps its clock time.</p>
+
+<h3>The location chooser (map)</h3>
+<p>Tap <strong>Choose</strong> in the Location group to place the record on a map. This is the easiest way to correct
+a poor GPS fix, or to place a record that was made with no fix at all.</p>
+
+<figure>
+  <img src="images/4-location.png" alt="The location chooser: a map with a pin, a large accuracy circle around it, and orange triangles marking other records">
+  <figcaption>Figure 5. The location chooser. The circle around the pin shows the accuracy you are recording.</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Tap</strong> the map to move the pin there. The map recentres on it.</li>
+  <li>Drag with one finger to pan. Use two fingers to zoom and rotate. A compass appears while the map is
+    rotated; tap it to turn north up again.</li>
+  <li>Orange triangles mark your other records. A blue dot marks where you are now.</li>
+  <li>Each time you move the pin, the app looks up the new spot's region and elevation and fills them in.</li>
+  <li><strong>Done</strong> keeps the changes; <strong>Cancel</strong> restores what was there before.</li>
+</ul>
+
+<h3>What the circle means</h3>
+<p>The circle around the pin <em>is</em> the accuracy. It always fills half the width of the map, so its size on the
+screen never changes. What changes as you zoom is how much ground it covers. The record's <strong>Accuracy</strong>
+is the circle's radius on the ground, and it updates as you zoom:</p>
+<ul>
+  <li><strong>Zoom in</strong> until the circle covers only the area where you are sure the specimen was collected,
+    and the accuracy becomes small, say ±10 m.</li>
+  <li><strong>Zoom out</strong> if you only know the general area, and the accuracy becomes large, say ±2 km.</li>
+</ul>
+<p>In other words, set the zoom so that the circle honestly describes how well you know the location. When the
+map opens, it is zoomed to match the accuracy already in the record (or ±25 m if that is unknown).</p>
+<div class="tip">To move the pin without changing the accuracy, just tap. Zooming is what changes the accuracy.</div>
+
+<h3>The taxon chooser</h3>
+<p>Tap <strong>Choose</strong> in the Taxon group to see a grid of photos of the species that have been observed on
+<a href="https://www.inaturalist.org/">iNaturalist</a> <em>near this record's location, around this time of year</em>,
+most often observed first. Tap the right one and its name goes into Taxon.</p>
+
+<figure>
+  <img src="images/5-taxon.png" alt="The taxon chooser: a grid of butterfly photos, each with a name and an observation count">
+  <figcaption>Figure 6. The taxon chooser: species observed nearby at this time of year, most observed first.</figcaption>
+</figure>
+
+<div class="tip warn"><strong>Curate the location and date first.</strong> The chooser uses the coordinates and
+date currently in the editor. If the location is wrong, or the date is off by a season, you will see the wrong
+species. Correct the Location and Date and time fields before choosing a taxon.</div>
+
+<p>The bar at the top sums up the search, for example “Butterflies · 25 km · ±3 wk”. Tap the gear to change it:</p>
+<ul>
+  <li><strong>Base taxon</strong>: the group to show, such as Butterflies (the default) or a family or genus. Search for it by name.</li>
+  <li><strong>Radius</strong>: how far around the record to search, 1 to 500 km (default 25 km).</li>
+  <li><strong>± weeks</strong>: how many weeks either side of the record's date to include, from any year (default ±3).
+    Use 0 for the same week only. A larger number takes in more of the year.</li>
+  <li><strong>Scientific / Common</strong>: whether tiles show, and Taxon records, the scientific or the common name.
+    Taxa without a common name keep their scientific name.</li>
+</ul>
+<p>The settings are kept for the next time, except the name choice, which goes back to Scientific when the app restarts.
+The taxon chooser needs the internet, and its Choose button is greyed out while you are offline. You can always type a
+taxon yourself.</p>
+
+<h2 id="export">Exporting your data</h2>
+<p>To get records into a spreadsheet or database, tap <strong>Select</strong>, tick the records, then tap one of the icons
+in the bar at the bottom:</p>
+<ul>
+  <li><strong>Copy</strong> puts the data on the clipboard, to paste into another app.</li>
+  <li><strong>Download</strong> saves a file where you choose, named like <code>checkrspot-2026-10-25-1432.json</code>.</li>
+</ul>
+<p>Either one asks whether you want <strong>JSON</strong> or <strong>CSV</strong>, remembering your last choice for each.
+As for labels, regions are looked up first for any record that lacks one. Records are exported oldest first.</p>
+
+<figure>
+  <img src="images/7-json.png" alt="An example of exported JSON for one record">
+  <figcaption>Figure 7. Exporting records in JSON.</figcaption>
+</figure>
+
+<p>In both formats, dates and times are local to where each record was made. If the time zone there can't be
+determined, times are in UTC and end in <code>Z</code>. Coordinates have 5 decimal places (about 1 m), and
+accuracy and elevation are rounded to whole metres.</p>
+
+<h3>JSON</h3>
+<p>An array of objects, one per record. Fields with no value are left out.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Key</th><th>Type</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>id</code></td><td>string</td><td>The specimen's ID (the QR code, or <code>impN</code>)</td></tr>
+    <tr><td><code>timestamp</code></td><td>string</td><td>ISO 8601 to the minute with the local UTC offset, e.g. <code>2026-10-24T14:32-07:00</code></td></tr>
+    <tr><td><code>date</code></td><td>string</td><td>Local date, <code>yyyy-mm-dd</code></td></tr>
+    <tr><td><code>time</code></td><td>string</td><td>Local time, <code>hh:mm</code> (24-hour), or <code>hh:mmZ</code> in UTC</td></tr>
+    <tr><td><code>latitude</code></td><td>number</td><td>Decimal degrees, 5 places</td></tr>
+    <tr><td><code>longitude</code></td><td>number</td><td>Decimal degrees, 5 places</td></tr>
+    <tr><td><code>accuracy</code></td><td>number</td><td>Location accuracy (radius) in metres</td></tr>
+    <tr><td><code>elevation</code></td><td>number</td><td>Elevation in metres</td></tr>
+    <tr><td><code>region</code></td><td>string</td><td>E.g. <code>US-AZ, Pima Co.</code></td></tr>
+    <tr><td><code>locality</code></td><td>string</td><td>First locality line</td></tr>
+    <tr><td><code>locality2</code></td><td>string</td><td>Second locality line</td></tr>
+    <tr><td><code>taxon</code></td><td>string</td><td>Taxon name as entered</td></tr>
+    <tr><td><code>collector</code></td><td>string</td><td>Collector as entered</td></tr>
+    <tr><td><code>revGeocode</code></td><td>object</td><td>The full region lookup from OpenStreetMap's Nominatim service (place names, address
+      parts, bounding box). Absent when the region was typed by hand. OpenStreetMap data: © OpenStreetMap contributors.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>A minimal example:</p>
+<pre><code>[
+  {
+    "id": "A7K2",
+    "timestamp": "2026-10-24T14:32-07:00",
+    "date": "2026-10-24",
+    "time": "14:32",
+    "latitude": 32.31512,
+    "longitude": -110.82231,
+    "accuracy": 8,
+    "elevation": 812,
+    "region": "US-AZ, Pima Co.",
+    "locality": "Sabino Canyon",
+    "locality2": "Lower trail, by the creek",
+    "taxon": "Papilio multicaudata",
+    "collector": "J. Smith",
+    "revGeocode": { … }
+  }
+]</code></pre>
+
+<h3>CSV</h3>
+<p>A header row followed by one row per record (standard RFC 4180 quoting, CRLF line endings). Empty values are
+left blank. The columns, in order:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Column</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>id</code></td><td>The specimen's ID</td></tr>
+    <tr><td><code>date</code></td><td>Local date, <code>yyyy-mm-dd</code></td></tr>
+    <tr><td><code>time</code></td><td>Local time, <code>hh:mm</code>, or <code>hh:mmZ</code> in UTC</td></tr>
+    <tr><td><code>latitude</code></td><td>Decimal degrees, 5 places</td></tr>
+    <tr><td><code>longitude</code></td><td>Decimal degrees, 5 places</td></tr>
+    <tr><td><code>accuracy_m</code></td><td>Location accuracy in metres</td></tr>
+    <tr><td><code>elevation_m</code></td><td>Elevation in metres</td></tr>
+    <tr><td><code>region</code></td><td>Region</td></tr>
+    <tr><td><code>locality</code></td><td>First locality line</td></tr>
+    <tr><td><code>locality2</code></td><td>Second locality line</td></tr>
+    <tr><td><code>taxon</code></td><td>Taxon</td></tr>
+    <tr><td><code>collector</code></td><td>Collector</td></tr>
+  </tbody>
+</table>
+</div>
+<pre><code>id,date,time,latitude,longitude,accuracy_m,elevation_m,region,locality,locality2,taxon,collector
+A7K2,2026-10-24,14:32,32.31512,-110.82231,8,812,"US-AZ, Pima Co.",Sabino Canyon,"Lower trail, by the creek",Papilio multicaudata,J. Smith</code></pre>
+<p>The CSV has no time-zone offset column. Use the JSON <code>timestamp</code> if you need exact instants.</p>
+
+<h3>Deleting records</h3>
+
+<p>CheckrSpot is not designed for keeping your records indefinitely;
+  it is meant to simply get your field data printed onto specimen labels, or exported to your permanent
+  spreadsheet or database.
+  We recommend that you delete records once you have printed and/or exported them.
+</p>
+<p>In selection mode, the trash icon on the right deletes the selected records after asking you to confirm.
+Deleting can't be undone, so export first if in doubt.</p>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CheckrSpot QR Stickers</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ---- Instructions view (no ?start=) ---- */
+
+    :root {
+      --bg: #ffffff;
+      --fg: #1c1c1e;
+      --muted: #6c6c70;
+      --rule: #d8d8dc;
+      --card: #f4f4f6;
+      --accent: #2f7d4f;
+      --amber: #c27c0e;
+      --code-bg: #ececf0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121214;
+        --fg: #ececf0;
+        --muted: #a0a0a8;
+        --rule: #34343a;
+        --card: #1d1d21;
+        --accent: #5cc283;
+        --amber: #e6a23c;
+        --code-bg: #26262b;
+      }
+    }
+
+    body.intro {
+      background: var(--bg);
+      color: var(--fg);
+      font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .intro main { max-width: 46rem; margin: 0 auto; padding: 2rem 16px 4rem; }
+    .intro h1 { font-size: 2rem; margin: 0 0 1rem; }
+    .intro h2 { font-size: 1.3rem; margin: 2rem 0 .75rem; }
+    .intro p, .intro ol, .intro ul { margin: 0 0 1rem; }
+    .intro ol, .intro ul { padding-left: 1.5rem; }
+    .intro ul { margin: .25rem 0 0; }
+    .intro li { margin-bottom: .4rem; }
+    .intro a { color: var(--accent); }
+    .intro code { font: .9em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: .1em .3em; border-radius: 4px; }
+    .tip { background: var(--card); border-left: 4px solid var(--amber); padding: .6rem 1rem; border-radius: 0 8px 8px 0; margin: 1rem 0; }
+    .sticker-form { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: flex-end; background: var(--card); padding: 1rem 1.25rem; border-radius: 10px; margin: 1.25rem 0 .25rem; }
+    .sticker-form label { display: flex; flex-direction: column; font-size: .9rem; color: var(--muted); gap: .25rem; }
+    .sticker-form input { font: inherit; font-size: 1rem; color: var(--fg); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: .35rem .5rem; }
+    .sticker-form input[name="start"] { width: 8rem; text-transform: uppercase; }
+    .sticker-form input[name="sheets"] { width: 5rem; }
+    .sticker-form button { font: inherit; color: var(--bg); background: var(--accent); border: 0; border-radius: 6px; padding: .45rem 1.1rem; cursor: pointer; }
+    .sticker-range { color: var(--muted); font-size: .9rem; margin: 0 0 1rem; min-height: 1.4em; }
+
+    /* ---- Sheets view (?start=…&sheets=…) ---- */
+
+    @page {
+      size: 8.5in 11in;
+      margin: 0;
+    }
+
+    body.sheets {
+      background: white;
+    }
+
+    .sheet {
+      width: 8.5in;
+      height: 11in;
+      padding: 0.5in 0.1875in;
+      display: grid;
+      /* 9 label cols with 0.125in gutters between groups of 3 */
+      grid-template-columns: repeat(3, 1fr) 0.125in repeat(3, 1fr) 0.125in repeat(3, 1fr);
+      grid-template-rows: repeat(10, 1fr);
+      break-after: page;
+    }
+
+    .label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .label img {
+      width: 72%;
+      height: auto;
+      display: block;
+    }
+
+    .text {
+      font-family: Arial, sans-serif;
+      font-size: 10.5pt;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-top: 1px;
+    }
+
+    @media screen {
+      body.sheets { background: #e0e0e0; padding: 0.5in; display: flex; flex-direction: column; gap: 0.5in; align-items: flex-start; }
+      .sheet { box-shadow: 0 0 8px rgba(0,0,0,0.3); }
+      .label { border: 1px solid #ddd; }
+      .controls { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1c1c1e; display: flex; gap: 1em; align-items: center; }
+      .controls a { color: #2f7d4f; }
+      .controls button { font: inherit; padding: 0.3em 1.2em; }
+    }
+
+    @media print {
+      .controls { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <template id="intro">
+    <main>
+      <h1>Printing QR stickers</h1>
+      <p>Collecting with <a href="./index.html">CheckrSpot</a> is easiest if you have a supply of envelopes
+        or other containers labeled with QR code stickers. 
+      You can print your own stickers here: each page holds <strong>90 stickers</strong>, sized to fit a standard
+      sheet of <strong>30 pre-scored adhesive address labels</strong> (3 across, 10 down, each 1″ × 2⅝″), with three
+      QR stickers on each address label. The page is designed for <!-- TODO: link to the exact label product -->
+      <a href="https://www.amazon.com/dp/B09874PL1W?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1" target="_blank">these labels</a>.</p>
+      <p>Each sticker shows a QR code with its ID printed underneath, so you can still read the ID by eye. IDs run in
+      sequence from the start code you choose, each character counting in its own kind: letters A–Z and digits 0–9.
+      For example, starting at <code>GA</code> gives <code>GA</code>, <code>GB</code>, … <code>GZ</code>,
+      <code>HA</code>, …; starting at <code>K00</code> gives <code>K00</code>, <code>K01</code>, … <code>K99</code>,
+      <code>L00</code>, ….</p>
+
+      <form class="sticker-form" action="./stickers.html" method="get">
+        <label>Start code
+          <input name="start" value="AA" required maxlength="25" pattern="[A-Za-z0-9]+"
+            autocapitalize="characters" autocomplete="off" spellcheck="false">
+        </label>
+        <label>Sheets
+          <input name="sheets" type="number" value="1" min="1" max="20" required>
+        </label>
+        <button type="submit">Show stickers</button>
+      </form>
+      <p id="sticker-range" class="sticker-range"></p>
+
+      <div class="tip"><p>Every sticker you print should carry a unique QR code. Keep a note of the
+      last code you printed, or just affix the last sticker to the container of all your envelopes,
+       and start the next batch after it. Two specimens with the same ID can't be told apart
+      in your records.</p>
+      <p>
+        <a href="./index.html">CheckrSpot</a> is designed to let you reuse QR-identified envelopes or containers,
+        but that is not required.
+      If you tend to collect and keep some papered specimens for years, you can print
+      a set of labels designed for permanent storage.  A starting point of `ABC000` will let
+      you print up to 1000 labels that all start with your initials "ABC", for example.</p>
+      </div>
+
+      <h2>Printing the page</h2>
+      <ol>
+        <li>Choose a start code and the number of sheets above, and click <strong>Show stickers</strong>. This page
+          then shows the sticker sheets, with a line at the top giving the range of IDs.</li>
+        <li>Click <strong>Print</strong> at the top (or use your browser's Print command), and in the print dialog:
+          <ul>
+            <li>choose US Letter paper;</li>
+            <li>set the scale to <strong>100%</strong> or “Actual size”, not “Fit to page”;</li>
+            <li>set margins to <strong>None</strong> if your browser offers it, and turn off headers and footers.</li>
+          </ul></li>
+        <li>Print one page on plain paper first. Hold it over a label sheet against the light and check that the
+          stickers line up with the labels. If they don't, check the scale and margin settings.</li>
+        <li>Load the label sheets in your printer (check which side it prints on) and print.</li>
+        <li>Cut each address label into its three stickers as you need them.</li>
+      </ol>
+      <p>Print from a desktop or laptop browser; phone browsers usually can't print at exact size.</p>
+    </main>
+  </template>
+
+  <template id="controls">
+    <div class="controls">
+      <a href="stickers.html">← Change range</a>
+      <span id="range"></span>
+      <button type="button" onclick="window.print()">Print</button>
+    </div>
+  </template>
+
+  <script>
+    // Without ?start= this page shows the instructions and a form; the form
+    // reloads it with ?start=GA&sheets=2, which prints 180 codes from GA
+    // (GA … GZ, HA …). Each character of the code counts in its own kind:
+    // letters A–Z, digits 0–9.
+    const LABELS_PER_SHEET = 90; // 9 cols × 10 rows
+    const MAX_SHEETS = 20;
+
+    // The next code, or null once every position has wrapped (ZZ → null).
+    function next(code) {
+      const chars = code.split('');
+      for (let i = chars.length - 1; i >= 0; i--) {
+        const c = chars[i];
+        if (c === 'Z') chars[i] = 'A';
+        else if (c === '9') chars[i] = '0';
+        else {
+          chars[i] = String.fromCharCode(c.charCodeAt(0) + 1);
+          return chars.join('');
+        }
+      }
+      return null;
+    }
+
+    const validStart = (start) => /^[A-Z0-9]{1,25}$/.test(start);
+    const sheetCount = (value) => Math.min(MAX_SHEETS, Math.max(1, parseInt(value, 10) || 1));
+
+    function codesFrom(start, sheets) {
+      const codes = [];
+      for (let code = start; code && codes.length < sheets * LABELS_PER_SHEET; code = next(code))
+        codes.push(code);
+      return codes;
+    }
+
+    function renderSheet(slice) {
+      const sheet = document.createElement('div');
+      sheet.className = 'sheet';
+      let idx = 0;
+      for (let row = 0; row < 10; row++) {
+        for (let group = 0; group < 3; group++) {
+          for (let col = 0; col < 3; col++) {
+            const cell = document.createElement('div');
+            cell.className = 'label';
+            if (idx < slice.length) {
+              const code = slice[idx];
+              // Version 1 for short codes; longer ones get the smallest version that fits.
+              const qr = qrcode(code.length <= 17 ? 1 : 0, 'L');
+              qr.addData(code);
+              qr.make();
+              cell.innerHTML = qr.createImgTag(4, 0);
+              const text = document.createElement('div');
+              text.className = 'text';
+              text.textContent = code;
+              cell.appendChild(text);
+            }
+            idx++;
+            sheet.appendChild(cell);
+          }
+          // gutter column between groups 0→1 and 1→2
+          if (group < 2) sheet.appendChild(document.createElement('div'));
+        }
+      }
+      return sheet;
+    }
+
+    function showIntro() {
+      document.body.className = 'intro';
+      document.body.appendChild(document.getElementById('intro').content.cloneNode(true));
+      const form = document.querySelector('.sticker-form');
+      const out = document.getElementById('sticker-range');
+      const update = () => {
+        const start = form.start.value.trim().toUpperCase();
+        if (!validStart(start)) {
+          out.textContent = 'Use 1–25 letters and digits.';
+          return;
+        }
+        const codes = codesFrom(start, sheetCount(form.sheets.value));
+        const last = codes[codes.length - 1];
+        out.textContent = `${codes.length} stickers: ${start} to ${last}. Start your next batch after ${last}.`;
+      };
+      form.addEventListener('input', update);
+      update();
+    }
+
+    function showSheets(start, sheets) {
+      document.body.className = 'sheets';
+      document.body.appendChild(document.getElementById('controls').content.cloneNode(true));
+      const range = document.getElementById('range');
+      if (!validStart(start)) {
+        range.textContent = `“${start}” isn't a valid start code: use 1–25 letters and digits.`;
+        return;
+      }
+      const codes = codesFrom(start, sheets);
+      range.textContent =
+        `${codes.length} stickers, ${codes[0]} to ${codes[codes.length - 1]}, on ${Math.ceil(codes.length / LABELS_PER_SHEET)} sheet(s)`;
+      for (let i = 0; i < codes.length; i += LABELS_PER_SHEET)
+        document.body.appendChild(renderSheet(codes.slice(i, i + LABELS_PER_SHEET)));
+    }
+
+    const params = new URLSearchParams(location.search);
+    if (params.has('start'))
+      showSheets(params.get('start').trim().toUpperCase(), sheetCount(params.get('sheets')));
+    else
+      showIntro();
+  </script>
+</body>
+</html>

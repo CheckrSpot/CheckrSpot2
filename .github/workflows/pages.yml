@@ -1,0 +1,49 @@
+# Publishes the user guide to GitHub Pages at /user-guide/. Only that folder
+# is published, plus a root page that redirects to it (the repo's own
+# index.html is the app's Vite entry point, not a web page).
+# Needs Settings → Pages → Source: "GitHub Actions".
+name: Publish user guide
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'user-guide/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}user-guide/
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble site
+        run: |
+          mkdir _site
+          cp -R user-guide _site/
+          cat > _site/index.html <<'EOF'
+          <!doctype html>
+          <meta charset="utf-8">
+          <title>CheckrSpot</title>
+          <meta http-equiv="refresh" content="0; url=user-guide/">
+          <link rel="canonical" href="user-guide/">
+          <p><a href="user-guide/">CheckrSpot User Guide</a></p>
+          EOF
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
