@@ -65,7 +65,6 @@
 
 <img style="margin: auto;" src="images/0-logo.png" alt="CheckrSpot logo"></img>
 <h1>CheckrSpot User Guide</h1>
-<p class="subtitle">Recording where and when each specimen was collected, and printing its label.</p>
 
 <nav>
   <strong>Contents</strong>
@@ -84,13 +83,16 @@
 <h2 id="audience">What is CheckrSpot?</h2>
 <p>CheckrSpot is a mobile app for field collectors, such as lepidopterists collecting butterflies and moths, who need a
 reliable record of <em>where</em> and <em>when</em> each specimen was taken, and a printed data label to go with it.</p>
-<p>The idea is simple. Each specimen (or envelope, or vial) gets a small QR code tag carrying a short ID such as
-<code>A7K2</code>. When you collect it, you scan the tag, and CheckrSpot records that ID with your GPS
-position, its accuracy, the time and, if you like, a locality description, taxon, and collector. Back
-home, you tidy up the records, print labels with the full collecting data, and export everything as
+<p>The idea is simple. Each specimen you collect is placed in an envelope or vial with a small QR code tag carrying a short ID such as
+<code>A7K2</code>. You scan the tag, and CheckrSpot records that ID with your GPS
+position, its accuracy, the time, and some optional fields.
+Once you are back home, on the network,
+you tidy up the records, and print specimen labels with the full collecting data,
+to keep with the specimens thereafter.
+Optionally, you can also export records as
 JSON or CSV for your own database or spreadsheet.</p>
-<p>Everything is stored on your phone. Nothing is uploaded, and you can record without a network
-connection. A few optional extras (looking up regions, maps, elevations and nearby taxa) use the internet
+<p>Everything is stored on your phone. Nothing is uploaded, and you can record captures without a network
+connection. A few optional extras (looking up regions, maps, elevations, and nearby taxa) use the internet
 when you ask for them.</p>
 
 <h2 id="installing">Installing CheckrSpot</h2>
@@ -101,7 +103,8 @@ but you can side-load it from
 <a href="https://www.dropbox.com/scl/fo/4llt0ht5ugi1oaajmqnh6/AN95ZWDf91a9CztVbo3-QLM?rlkey=isico5hietmih7ua4vqs90qlb&st=gkvttvdy&dl=0" target="_blank">this Dropbox folder</a>.</p>
 
 <h2 id="stickers">Printing QR stickers</h2>
-<p>Before you go collecting, you need a supply of QR code stickers, one per specimen. You can print your own on
+<p>Collecting with CheckrSpot is easiest if you have a supply of envelopes
+  or other containers labeled with QR code stickers. You can print your own on
 standard sheets of 30 adhesive address labels, 90 stickers to a sheet, each with a unique ID. The
 <a href="./stickers.html">sticker page</a> lets you choose the range of IDs and explains how to print them.</p>
 
@@ -117,10 +120,11 @@ no taxon yet, or a faint “no locality” if there is neither.</p>
 
 <ul>
   <li><strong>Import</strong> (top left) creates records from photos in your library. See <a href="#import">Importing from photos</a>.</li>
-  <li><strong>Select</strong> (top right) turns on selection mode, for printing labels, exporting or deleting.</li>
+  <li><strong>Select</strong> (top right) turns on selection mode, for printing labels, exporting, or deleting.</li>
   <li>Tap a row to open that record in the <a href="#editing">editor</a>.</li>
   <li>The two <strong>capture buttons</strong> at the bottom record a new spot. The right one (QR code and
-    arrow) scans a tag first. The left one (arrow alone) records without a tag.</li>
+    arrow) scans a tag first. The left one (arrow alone) records without scanning, in case you run out
+    of tagged envelopes, or you just prefer your old way, labeling envelopes with a Sharpie.</li>
 </ul>
 
 <h3>Button colours</h3>
@@ -146,7 +150,8 @@ usually quicker than fixing the location afterwards.</div>
     <ul>
       <li><strong>Locality</strong>: two lines of free text, such as “Sabino Canyon” and “Lower trail, by the creek”.
         Both start out with what you entered last time, since you'll often collect several specimens at one place.</li>
-      <li><strong>Taxon</strong>: the name, if you know it. You can leave it blank and use the taxon chooser later.</li>
+      <li><strong>Taxon</strong>: the species or common name, if you know it. You can leave it blank and use the taxon chooser later, but
+        you'll find it helpful to give yourself a hint for the list display.</li>
       <li><strong>Collector</strong>: starts out with the collector you have used most.</li>
     </ul>
     Keyboard dictation works in all of these fields.</li>
@@ -155,7 +160,7 @@ usually quicker than fixing the location afterwards.</div>
 
 <figure>
   <img src="images/2-capture.png" alt="The details dialog after scanning, with Locality, Taxon and Collector fields and Discard and Save buttons">
-  <figcaption>Figure 2. After scanning a tag: add a locality, taxon and collector, then Save.</figcaption>
+  <figcaption>Figure 2. After scanning a tag: add a locality, taxon, and collector, then Save.</figcaption>
 </figure>
 
 <p>IDs can be up to 25 characters. The app rejects a longer QR code, since it is probably not one of your tags.</p>
@@ -183,18 +188,17 @@ scale with your printer.</div>
 
 <h2 id="no-qr">Recording without a QR tag</h2>
 <p>If you run out of tags, or want to record a sighting with no specimen, use the <strong>left</strong> capture
-button (arrow alone). It skips the scanner and records the spot straight away under the next free
+button (arrow alone). It skips the scanner and records the spot immediately under the next free
 automatic ID: <code>imp1</code>, <code>imp2</code>, and so on. The same details dialog follows, and the
 dialog's title shows the ID it was given.</p>
 <p>To keep a specimen connected to its record, <strong>write that ID on the envelope</strong> before you
-put it away. Later you can tag the specimen properly and change the record's ID to match the new tag in the
-<a href="#editing">editor</a>.</p>
+put it away.</p>
 <div class="tip warn">Automatic IDs reuse the lowest free number. If you delete <code>imp3</code>, the next
 untagged record becomes <code>imp3</code> again. Rename untagged records once the specimens have real
 tags, so that the same ID never refers to two specimens.</div>
 
 <h2 id="import">Importing from photos</h2>
-<p>If you photographed the specimen, or its tag, with your phone's camera, you can create records from those
+<p>If you photographed a specimen with your phone's camera, with or without an envelope tag, you can create records from those
 photos instead. The photo's own metadata supplies the time and place.</p>
 <ol class="steps">
   <li>Tap <strong>Import</strong> (top left) and choose one or more photos from your library.</li>
@@ -239,8 +243,8 @@ discarding them.</p>
 </ul>
 <p>When you open a record that has no region yet, the editor looks one up (online) and fills it in. You can
 also type your own region, or clear it.</p>
-<p>If you change the date or time, it is taken as local time at the record's (possibly new) location. Moving a
-record to another time zone keeps its clock time.</p>
+<p>If you change the date or time, it is taken as local time at the record's (possibly new) location. Internally,
+  the date and time are recorded in UTC; those values are converted to the local timezone for the capture location, when displayed or printed.</p>
 
 <h3>The location chooser (map)</h3>
 <p>Tap <strong>Choose</strong> in the Location group to place the record on a map. This is the easiest way to correct
@@ -252,7 +256,7 @@ a poor GPS fix, or to place a record that was made with no fix at all.</p>
 </figure>
 
 <ul>
-  <li><strong>Tap</strong> the map to move the pin there. The map recentres on it.</li>
+  <li><strong>Tap</strong> the map to move the pin there. The map recenters on it.</li>
   <li>Drag with one finger to pan. Use two fingers to zoom and rotate. A compass appears while the map is
     rotated; tap it to turn north up again.</li>
   <li>Orange triangles mark your other records. A blue dot marks where you are now.</li>
@@ -308,7 +312,7 @@ in the bar at the bottom:</p>
   <li><strong>Download</strong> saves a file where you choose, named like <code>checkrspot-2026-10-25-1432.json</code>.</li>
 </ul>
 <p>Either one asks whether you want <strong>JSON</strong> or <strong>CSV</strong>, remembering your last choice for each.
-As for labels, regions are looked up first for any record that lacks one. Records are exported oldest first.</p>
+As with labels, regions are looked up first for any record that lacks one. Records are exported oldest first.</p>
 
 <figure>
   <img src="images/7-json.png" alt="An example of exported JSON for one record">
